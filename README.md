@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Tax Harvesting — KoinX
 
-First, run the development server:
+A responsive **Tax Loss Harvesting tool** built with **Next.js 14, TypeScript, and vanilla CSS**, designed to help users optimize their capital gains by selecting loss-making assets.
+
+---
+
+## 🚀 Setup Instructions
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open: [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout (wraps app with context)
+│   ├── page.tsx            # Entry point (renders main page)
+│   └── globals.css         # Global styles (dark theme)
 
-To learn more about Next.js, take a look at the following resources:
+├── components/
+│   ├── TaxHarvestingPage.tsx   # Main page composition
+│   ├── CapitalGainsCard.tsx    # Pre/Post harvesting summary cards
+│   ├── HoldingsTable.tsx       # Table with selectable holdings
+│   └── DisclaimerBanner.tsx    # Expandable disclaimer section
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+├── context/
+│   └── HarvestingContext.tsx   # Global state & business logic
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+├── lib/
+│   └── mockApi.ts              # Simulated API calls (with delay)
 
-## Deploy on Vercel
+├── types/
+│   └── index.ts                # TypeScript interfaces
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ✨ Features
+
+* **Real-time Tax Calculation**
+
+  * Instantly updates capital gains when selecting/deselecting holdings
+
+* **Pre vs Post Harvesting View**
+
+  * Clearly compares gains before and after tax harvesting
+
+* **Savings Indicator**
+
+  * Displays tax savings only when optimization is beneficial
+
+* **Interactive Holdings Table**
+
+  * Select/unselect rows
+  * Select-all functionality
+  * Sorted by highest gain/loss
+
+* **Pagination**
+
+  * Shows 5 holdings by default
+  * “View All” toggle for full list
+
+* **Skeleton Loaders**
+
+  * Smooth loading experience with simulated API delay
+
+* **Responsive Design**
+
+  * Optimized for both mobile and desktop
+
+* **Dark Theme UI**
+
+  * Clean and consistent design inspired by KoinX
+
+---
+
+## 🧠 How It Works
+
+1. **Fetch Holdings**
+
+   * Mock API simulates real portfolio data
+
+2. **User Selection**
+
+   * Users select loss-making assets to harvest
+
+3. **Computation**
+
+   * Context calculates:
+
+     * Pre-harvesting gains
+     * Post-harvesting gains
+     * Net savings
+
+4. **UI Updates**
+
+   * All components react instantly via shared state
+
+---
+
+## ⚙️ Tech Stack
+
+* **Framework:** Next.js 14 (App Router)
+* **Language:** TypeScript
+* **State Management:** React Context API
+* **Styling:** Vanilla CSS
+* **Data Layer:** Mock API (simulated latency)
+
+---
+
+## 📌 Assumptions
+
+* Gains are displayed in **USD ($)**
+* Asset prices are in **INR (₹)** (as per dataset)
+* Mock API delay: **400–600ms**
+* Holdings sorted by **absolute gain/loss (descending)**
+* Duplicate assets handled using:
+
+  ```
+  coin + coinName
+  ```
+
+---
+
+## 🧩 Future Improvements
+
+* Real API integration
+* Filtering (profit vs loss assets)
+* Export report (PDF/CSV)
+* User authentication & portfolio saving
+* Graphical analytics (charts)
+
+---
+
+## 👨‍💻 Author
+
+Developed as part of a frontend assignment.
+
+---
+
+## 📄 License
+
+This project is for assessment purposes.
